@@ -1,0 +1,18 @@
+{
+  "name": "mailnesia-scraper",
+  "version": "1.0.0",
+  "description": "ESM CLI and library for reading Mailnesia temporary inboxes",
+  "type": "module",
+  "main": "mailnesia.js",
+  "exports": "./mailnesia.js",
+  "files": [
+    "mailnesia.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node mailnesia.js"
+  }
+}
