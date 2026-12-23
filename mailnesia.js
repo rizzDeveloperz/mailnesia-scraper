@@ -283,15 +283,19 @@ function printHelp() {
   console.log(`
 Usage:
   node mailnesia.js random
-  node mailnesia.js list <mailbox> [--limit 50] [--page 0] [--json]
-  node mailnesia.js read <mailbox> [id] [--json]
-  node mailnesia.js wait <mailbox> [--timeout 60] [--interval 3] [--since <id>] [--json]
+  node mailnesia.js list <mailbox> [--limit 50] [--page 0]
+  node mailnesia.js read <mailbox> [id]
+  node mailnesia.js wait <mailbox> [--timeout 60] [--interval 3] [--since <id>]
+
+Output CLI default adalah JSON. Pakai --text untuk output manusiawi.
+--json masih diterima sebagai kompatibilitas.
 
 Examples:
   node mailnesia.js random
   node mailnesia.js list hermesxjvkx1ixd@mailnesia.com
   node mailnesia.js read hermesxjvkx1ixd@mailnesia.com 1322298775
   node mailnesia.js wait hermesxjvkx1ixd@mailnesia.com --timeout 60
+  node mailnesia.js list hermesxjvkx1ixd@mailnesia.com --text
 
 As ESM:
   import { createMailbox, getMessages, getMessage, waitForMessage } from './mailnesia.js'
@@ -340,7 +344,7 @@ function parseOptions(argv) {
     command: null,
     mailbox: null,
     id: null,
-    json: false,
+    json: !argv.includes("--text"),
     limit: DEFAULT_LIMIT,
     page: 0,
     timeoutMs: 60000,
@@ -353,6 +357,8 @@ function parseOptions(argv) {
 
     if (arg === "--json") {
       options.json = true;
+    } else if (arg === "--text") {
+      options.json = false;
     } else if (arg === "--limit") {
       options.limit = Math.max(0, Number(argv[index + 1]) || DEFAULT_LIMIT);
       index += 1;
@@ -441,7 +447,11 @@ async function main() {
 
     throw new Error(`Perintah tidak dikenal: ${options.command}`);
   } catch (error) {
-    console.error(`Error: ${error.message}`);
+    if (options.json) {
+      console.error(JSON.stringify({ error: error.message }, null, 2));
+    } else {
+      console.error(`Error: ${error.message}`);
+    }
     process.exitCode = 1;
   }
 }
