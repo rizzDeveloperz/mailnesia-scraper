@@ -1,4 +1,21 @@
 #!/usr/bin/env node
+
+/**
+ * Mailnesia Scraper
+ * Baca inbox sementara Mailnesia: random, list, read, dan wait.
+ *
+ * Usage:
+ *   node mailnesia.js random
+ *   node mailnesia.js list <mailbox> [--limit 50] [--page 0]
+ *   node mailnesia.js read <mailbox> [id]
+ *   node mailnesia.js wait <mailbox> [--timeout 60] [--interval 3] [--since <id>]
+ *
+ * Output CLI default JSON; pakai --text untuk format manusiawi.
+ * Module ESM: createMailbox, getMessages, getMessage, waitForMessage.
+ *
+ * Credit: rizzDeveloperz — https://github.com/rizzDeveloperz
+ */
+
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
