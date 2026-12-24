@@ -212,7 +212,7 @@ API Mailnesia bersifat unofficial dan bisa berubah tanpa pemberitahuan. Tool ini
 - Jangan memanggil tool berulang sangat cepat; Mailnesia bisa membatasi lalu lintas atau menampilkan penghalang.
 - API dan struktur halaman bisa berubah tanpa pemberitahuan.
 
-## Troubleshooting
+## Masalah umum
 
 - **`Tidak ada email.`**: inbox masih kosong, email belum masuk, atau mailbox salah. Cek alamat dan tunggu beberapa detik.
 - **Timeout**: kirim email ulang, naikkan `--timeout`, atau pastikan tidak ada pembatasan IP.

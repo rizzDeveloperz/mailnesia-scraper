@@ -1,7 +1,7 @@
 {
   "name": "mailnesia-scraper",
   "version": "1.1.0",
-  "description": "ESM CLI and library for reading Mailnesia temporary inboxes (JSON by default)",
+  "description": "CLI dan modul ESM untuk membaca inbox sementara Mailnesia (JSON default)",
   "type": "module",
   "author": "rizzDeveloperz",
   "repository": {
