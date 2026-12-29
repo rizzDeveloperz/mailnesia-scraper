@@ -239,10 +239,10 @@ export async function getMessage(mailbox, id, { timeoutMs = DEFAULT_TIMEOUT_MS }
 
   return {
     id: messageId,
-    from: meta.from || "",
-    to: meta.to || "",
-    subject: meta.subject || "",
-    date: meta.date || "",
+    from: meta.from || decodeEntities(detail.from || detail.fromAddress || ""),
+    to: meta.to || decodeEntities(detail.to || detail.toAddress || ""),
+    subject: meta.subject || decodeEntities(detail.subject || ""),
+    date: meta.date || detail.date || "",
     text: stripTags(textPlain || textHtml || ""),
     html: textHtml || textPlain || "",
     textPlain,
@@ -377,7 +377,8 @@ function parseOptions(argv) {
     } else if (arg === "--text") {
       options.json = false;
     } else if (arg === "--limit") {
-      options.limit = Math.max(0, Number(argv[index + 1]) || DEFAULT_LIMIT);
+      const value = Number(argv[index + 1]);
+      options.limit = Number.isFinite(value) ? Math.max(0, Math.floor(value)) : DEFAULT_LIMIT;
       index += 1;
     } else if (arg === "--page") {
       options.page = Math.max(0, Number(argv[index + 1]) || 0);
